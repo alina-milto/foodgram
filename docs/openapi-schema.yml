@@ -1,23 +1,23 @@
 openapi: 3.0.2
 info:
   title: 'Foodgram'
-  version: ''
+  version: '1.0'
 paths:
   /api/users/:
     get:
-      operationId: Список пользователей
+      operationId: List users
       description: ''
       parameters:
         - name: page
           required: false
           in: query
-          description: Номер страницы.
+          description: Page number.
           schema:
             type: integer
         - name: limit
           required: false
           in: query
-          description: Количество объектов на странице.
+          description: Number of objects per page.
           schema:
             type: integer
       responses:
@@ -30,29 +30,29 @@ paths:
                   count:
                     type: integer
                     example: 123
-                    description: 'Общее количество объектов в базе'
+                    description: 'Total number of objects'
                   next:
                     type: string
                     nullable: true
                     format: uri
                     example: http://foodgram.example.org/api/users/?page=4
-                    description: 'Ссылка на следующую страницу'
+                    description: 'Link to the next page'
                   previous:
                     type: string
                     nullable: true
                     format: uri
                     example: http://foodgram.example.org/api/users/?page=2
-                    description: 'Ссылка на предыдущую страницу'
+                    description: 'Link to the previous page'
                   results:
                     type: array
                     items:
                       $ref: '#/components/schemas/User'
-                    description: 'Список объектов текущей страницы'
+                    description: 'Objects on the current page'
           description: ''
       tags:
-        - Пользователи
+        - Users
     post:
-      operationId: Регистрация пользователя
+      operationId: Register a user
       description: ''
       parameters: []
       requestBody:
@@ -66,14 +66,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomUserResponseOnCreate'
-          description: 'Пользователь успешно создан'
+          description: 'User created'
         '400':
           $ref: '#/components/responses/ValidationError'
       tags:
-        - Пользователи
+        - Users
   /api/tags/:
     get:
-      operationId: Cписок тегов
+      operationId: List tags
       description: ''
       parameters: []
       responses:
@@ -86,16 +86,16 @@ paths:
                   $ref: '#/components/schemas/Tag'
           description: ''
       tags:
-        - Теги
+        - Tags
   /api/tags/{id}/:
     get:
-      operationId: Получение тега
+      operationId: Get a tag
       description: ''
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого Тега."
+          description: "Unique id of this tag."
           schema:
             type: string
       responses:
@@ -108,48 +108,48 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Теги
+        - Tags
   /api/recipes/:
     get:
-      operationId: Список рецептов
-      description: Страница доступна всем пользователям. Доступна фильтрация по избранному, автору, списку покупок и тегам.
+      operationId: List recipes
+      description: Available to everyone. Can be filtered by favorites, author, shopping cart and tags.
       parameters:
         - name: page
           required: false
           in: query
-          description: Номер страницы.
+          description: Page number.
           schema:
             type: integer
         - name: limit
           required: false
           in: query
-          description: Количество объектов на странице.
+          description: Number of objects per page.
           schema:
             type: integer
         - name: is_favorited
           required: false
           in: query
-          description: Показывать только рецепты, находящиеся в списке избранного.
+          description: Show only favorite recipes.
           schema:
             type: integer
             enum: [0, 1]
         - name: is_in_shopping_cart
           required: false
           in: query
-          description: Показывать только рецепты, находящиеся в списке покупок.
+          description: Show only recipes in the shopping cart.
           schema:
             type: integer
             enum: [0, 1]
         - name: author
           required: false
           in: query
-          description: Показывать рецепты только автора с указанным id.
+          description: Show only recipes by the author with this id.
           schema:
             type: integer
         - name: tags
           required: false
           in: query
-          description: Показывать рецепты только с указанными тегами (по slug)
+          description: Show only recipes with these tags (by slug)
           example: 'lunch&tags=breakfast'
 
           schema:
@@ -166,32 +166,32 @@ paths:
                   count:
                     type: integer
                     example: 123
-                    description: 'Общее количество объектов в базе'
+                    description: 'Total number of objects'
                   next:
                     type: string
                     nullable: true
                     format: uri
                     example: http://foodgram.example.org/api/recipes/?page=4
-                    description: 'Ссылка на следующую страницу'
+                    description: 'Link to the next page'
                   previous:
                     type: string
                     nullable: true
                     format: uri
                     example: http://foodgram.example.org/api/recipes/?page=2
-                    description: 'Ссылка на предыдущую страницу'
+                    description: 'Link to the previous page'
                   results:
                     type: array
                     items:
                       $ref: '#/components/schemas/RecipeList'
-                    description: 'Список объектов текущей страницы'
+                    description: 'Objects on the current page'
           description: ''
       tags:
-        - Рецепты
+        - Recipes
     post:
       security:
         - Token: []
-      operationId: Создание рецепта
-      description: 'Доступно только авторизованному пользователю'
+      operationId: Create a recipe
+      description: 'Authenticated users only'
       parameters: []
       requestBody:
         content:
@@ -204,9 +204,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RecipeList'
-          description: 'Рецепт успешно создан'
+          description: 'Recipe created'
         '400':
-          description: 'Ошибки валидации в стандартном формате DRF'
+          description: 'Validation errors in the standard DRF format'
           content:
             application/json:
               schema:
@@ -216,13 +216,13 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Рецепты
+        - Recipes
   /api/recipes/download_shopping_cart/:
     get:
       security:
         - Token: [ ]
-      operationId: Скачать список покупок
-      description: 'Скачать файл со списком покупок. Это может быть TXT/PDF/CSV. Важно, чтобы контент файла удовлетворял требованиям задания. Доступно только авторизованным пользователям.'
+      operationId: Download the shopping list
+      description: 'Download the shopping list as a text file with the total amount of each ingredient. Authenticated users only.'
       parameters: []
       responses:
         '200':
@@ -239,16 +239,16 @@ paths:
         '401':
           $ref: '#/components/responses/AuthenticationError'
       tags:
-        - Список покупок
+        - Shopping cart
   /api/recipes/{id}/:
     get:
-      operationId: Получение рецепта
+      operationId: Get a recipe
       description: ''
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого рецепта"
+          description: "Unique id of this recipe"
           schema:
             type: string
       responses:
@@ -259,17 +259,17 @@ paths:
                 $ref: '#/components/schemas/RecipeList'
           description: ''
       tags:
-        - Рецепты
+        - Recipes
     patch:
-      operationId: Обновление рецепта
+      operationId: Update a recipe
       security:
         - Token: [ ]
-      description: 'Доступно только автору данного рецепта'
+      description: 'Only the author of the recipe'
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого рецепта."
+          description: "Unique id of this recipe."
           schema:
             type: string
       requestBody:
@@ -283,7 +283,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RecipeList'
-          description: 'Рецепт успешно обновлен'
+          description: 'Recipe updated'
         '400':
           $ref: '#/components/responses/NestedValidationError'
         '401':
@@ -293,23 +293,23 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Рецепты
+        - Recipes
     delete:
-      operationId: Удаление рецепта
+      operationId: Delete a recipe
 
-      description: 'Доступно только автору данного рецепта'
+      description: 'Only the author of the recipe'
       security:
         - Token: [ ]
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого рецепта"
+          description: "Unique id of this recipe"
           schema:
             type: string
       responses:
         '204':
-          description: 'Рецепт успешно удален'
+          description: 'Recipe deleted'
         '401':
           $ref: '#/components/responses/AuthenticationError'
         '403':
@@ -317,15 +317,15 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Рецепты
+        - Recipes
   /api/recipes/{id}/get-link/:
     get:
-      operationId: Получить короткую ссылку на рецепт
+      operationId: Get a short link to a recipe
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор рецепта."
+          description: "Unique id of the recipe."
           schema:
             type: string
       responses:
@@ -334,22 +334,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RecipeGetShortLink'
-          description: 'Ссылка на рецепт'
+          description: 'Recipe URL'
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Рецепты
+        - Recipes
   /api/recipes/{id}/favorite/:
     post:
-      operationId: Добавить рецепт в избранное
-      description: 'Доступно только авторизованному пользователю.'
+      operationId: Add a recipe to favorites
+      description: 'Authenticated users only.'
       security:
         - Token: [ ]
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого рецепта"
+          description: "Unique id of this recipe"
           schema:
             type: string
       responses:
@@ -358,50 +358,50 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RecipeMinified'
-          description: 'Рецепт успешно добавлен в избранное'
+          description: 'Recipe added to favorites'
         '400':
-          description: 'Ошибка добавления в избранное (Например, когда рецепт уже есть в избранном)'
+          description: 'Cannot add to favorites (e.g. the recipe is already there)'
         '401':
           $ref: '#/components/responses/AuthenticationError'
         '404':
           $ref: '#/components/responses/RecipeNotFound'
 
       tags:
-        - Избранное
+        - Favorites
     delete:
-      operationId: Удалить рецепт из избранного
-      description: 'Доступно только авторизованным пользователям'
+      operationId: Remove a recipe from favorites
+      description: 'Authenticated users only'
       security:
         - Token: [ ]
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого рецепта."
+          description: "Unique id of this recipe."
           schema:
             type: string
       responses:
         '204':
-          description: 'Рецепт успешно удален из избранного'
+          description: 'Recipe removed from favorites'
         '400':
-          description: 'Ошибка удаления из избранного (Например, когда рецепта там не было)'
+          description: 'Cannot remove from favorites (e.g. the recipe is not there)'
         '401':
           $ref: '#/components/responses/AuthenticationError'
         '404':
           $ref: '#/components/responses/RecipeNotFound'
       tags:
-        - Избранное
+        - Favorites
   /api/recipes/{id}/shopping_cart/:
     post:
-      operationId: Добавить рецепт в список покупок
-      description: 'Доступно только авторизованным пользователям'
+      operationId: Add a recipe to the shopping cart
+      description: 'Authenticated users only'
       security:
         - Token: [ ]
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого рецепта."
+          description: "Unique id of this recipe."
           schema:
             type: string
       responses:
@@ -410,47 +410,47 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RecipeMinified'
-          description: 'Рецепт успешно добавлен в список покупок'
+          description: 'Recipe added to the shopping cart'
         '400':
-          description: 'Ошибка добавления в список покупок (Например, когда рецепт уже есть в списке покупок)'
+          description: 'Cannot add to the shopping cart (e.g. the recipe is already there)'
         '401':
           $ref: '#/components/responses/AuthenticationError'
         '404':
           $ref: '#/components/responses/RecipeNotFound'
       tags:
-        - Список покупок
+        - Shopping cart
     delete:
-      operationId: Удалить рецепт из списка покупок
-      description: 'Доступно только авторизованным пользователям'
+      operationId: Remove a recipe from the shopping cart
+      description: 'Authenticated users only'
       security:
         - Token: [ ]
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого рецепта."
+          description: "Unique id of this recipe."
           schema:
             type: string
       responses:
         '204':
-          description: 'Рецепт успешно удален из списка покупок'
+          description: 'Recipe removed from the shopping cart'
         '400':
-          description: 'Ошибка удаления из списка покупок (Например, когда рецепта там не было)'
+          description: 'Cannot remove from the shopping cart (e.g. the recipe is not there)'
         '401':
           $ref: '#/components/responses/AuthenticationError'
         '404':
           $ref: '#/components/responses/RecipeNotFound'
       tags:
-        - Список покупок
+        - Shopping cart
   /api/users/{id}/:
     get:
-      operationId: Профиль пользователя
-      description: 'Доступно всем пользователям.'
+      operationId: User profile
+      description: 'Available to everyone.'
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный id этого пользователя"
+          description: "Unique id of this user"
           schema:
             type: string
       responses:
@@ -463,10 +463,10 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Пользователи
+        - Users
   /api/users/me/:
     get:
-      operationId: Текущий пользователь
+      operationId: Current user
       description: ''
       parameters: []
       security:
@@ -481,11 +481,11 @@ paths:
         '401':
           $ref: '#/components/responses/AuthenticationError'
       tags:
-        - Пользователи
+        - Users
   /api/users/me/avatar/:
     put:
-      operationId: Добавление аватара
-      description: Добавление аватара текущего пользователя
+      operationId: Add an avatar
+      description: Add an avatar for the current user
       parameters: []
       security:
         - Token: []
@@ -500,49 +500,49 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SetAvatarResponse'
-          description: 'Аватар успешно добавлен'
+          description: 'Avatar added'
         '400':
           $ref: '#/components/responses/ValidationError'
         '401':
           $ref: '#/components/responses/AuthenticationError'
       tags:
-        - Пользователи
+        - Users
     delete:
-      operationId: Удаление аватара
-      description: Удаление аватара текущего пользователя
+      operationId: Delete the avatar
+      description: Delete the current user's avatar
       parameters: []
       security:
         - Token: []
       responses:
         '204':
-          description: Аватар успешно удален
+          description: Avatar deleted
         '401':
           $ref: '#/components/responses/AuthenticationError'
       tags:
-        - Пользователи
+        - Users
   /api/users/subscriptions/:
     get:
-      operationId: Мои подписки
-      description: 'Возвращает пользователей, на которых подписан текущий пользователь. В выдачу добавляются рецепты.'
+      operationId: My subscriptions
+      description: 'Returns the users the current user is subscribed to, with their recipes.'
       security:
         - Token: []
       parameters:
         - name: page
           required: false
           in: query
-          description: Номер страницы.
+          description: Page number.
           schema:
             type: integer
         - name: limit
           required: false
           in: query
-          description: Количество объектов на странице.
+          description: Number of objects per page.
           schema:
             type: integer
         - name: recipes_limit
           required: false
           in: query
-          description: Количество объектов внутри поля recipes.
+          description: Number of objects in the recipes field.
           schema:
             type: integer
       responses:
@@ -555,46 +555,46 @@ paths:
                   count:
                     type: integer
                     example: 123
-                    description: 'Общее количество объектов в базе'
+                    description: 'Total number of objects'
                   next:
                     type: string
                     nullable: true
                     format: uri
                     example: http://foodgram.example.org/api/users/subscriptions/?page=4
-                    description: 'Ссылка на следующую страницу'
+                    description: 'Link to the next page'
                   previous:
                     type: string
                     nullable: true
                     format: uri
                     example: http://foodgram.example.org/api/users/subscriptions/?page=2
-                    description: 'Ссылка на предыдущую страницу'
+                    description: 'Link to the previous page'
                   results:
                     type: array
                     items:
                       $ref: '#/components/schemas/UserWithRecipes'
-                    description: 'Список объектов текущей страницы'
+                    description: 'Objects on the current page'
           description: ''
         '401':
           $ref: '#/components/responses/AuthenticationError'
       tags:
-        - Подписки
+        - Subscriptions
   /api/users/{id}/subscribe/:
     post:
-      operationId: Подписаться на пользователя
-      description: 'Доступно только авторизованным пользователям'
+      operationId: Subscribe to a user
+      description: 'Authenticated users only'
       security:
         - Token: []
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого пользователя."
+          description: "Unique id of this user."
           schema:
             type: string
         - name: recipes_limit
           required: false
           in: query
-          description: Количество объектов внутри поля recipes.
+          description: Number of objects in the recipes field.
           schema:
             type: integer
       responses:
@@ -603,48 +603,48 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserWithRecipes'
-          description: 'Подписка успешно создана'
+          description: 'Subscribed'
         '400':
-          description: 'Ошибка подписки (Например, если уже подписан или при подписке на себя самого)'
+          description: 'Cannot subscribe (e.g. already subscribed or subscribing to yourself)'
         '401':
           $ref: '#/components/responses/AuthenticationError'
         '404':
           $ref: '#/components/responses/UserNotFound'
       tags:
-        - Подписки
+        - Subscriptions
     delete:
-      operationId: Отписаться от пользователя
-      description: 'Доступно только авторизованным пользователям'
+      operationId: Unsubscribe from a user
+      description: 'Authenticated users only'
       security:
         - Token: []
       parameters:
         - name: id
           in: path
           required: true
-          description: "Уникальный идентификатор этого пользователя."
+          description: "Unique id of this user."
           schema:
             type: string
       responses:
         '204':
-          description: 'Успешная отписка'
+          description: 'Unsubscribed'
         '400':
-          description: 'Ошибка отписки (Например, если не был подписан)'
+          description: 'Cannot unsubscribe (e.g. not subscribed)'
         '401':
           $ref: '#/components/responses/AuthenticationError'
         '404':
           $ref: '#/components/responses/UserNotFound'
 
       tags:
-        - Подписки
+        - Subscriptions
   /api/ingredients/:
     get:
-      operationId: Список ингредиентов
-      description: 'Список ингредиентов с возможностью поиска по имени.'
+      operationId: List of ingredients
+      description: 'List of ingredients with search by name.'
       parameters:
         - name: name
           required: false
           in: query
-          description: Поиск по частичному вхождению в начале названия ингредиента.
+          description: Search by the beginning of the ingredient name.
           schema:
             type: string
       responses:
@@ -657,11 +657,11 @@ paths:
                   $ref: '#/components/schemas/Ingredient'
           description: ''
       tags:
-        - Ингредиенты
+        - Ingredients
   /api/ingredients/{id}/:
     get:
-      operationId: Получение ингредиента
-      description: 'Уникальный идентификатор этого ингредиента.'
+      operationId: Get an ingredient
+      description: 'Unique id of this ingredient.'
       parameters:
         - name: id
           in: path
@@ -677,11 +677,11 @@ paths:
                 $ref: '#/components/schemas/Ingredient'
           description: ''
       tags:
-        - Ингредиенты
+        - Ingredients
   /api/users/set_password/:
     post:
-      operationId: Изменение пароля
-      description: 'Изменение пароля текущего пользователя'
+      operationId: Change password
+      description: 'Change the password of the current user'
       parameters: []
       security:
         - Token: []
@@ -692,17 +692,17 @@ paths:
               $ref: '#/components/schemas/SetPassword'
       responses:
         '204':
-          description: 'Пароль успешно изменен'
+          description: 'Password changed'
         '400':
           $ref: '#/components/responses/ValidationError'
         '401':
           $ref: '#/components/responses/AuthenticationError'
       tags:
-        - Пользователи
+        - Users
   /api/auth/token/login/:
     post:
-      operationId: Получить токен авторизации
-      description: Используется для авторизации по емейлу и паролю, чтобы далее использовать токен при запросах.
+      operationId: Get an auth token
+      description: Log in with email and password to get a token for further requests.
       parameters: []
       requestBody:
         content:
@@ -717,11 +717,11 @@ paths:
                 $ref: '#/components/schemas/TokenGetResponse'
           description: ''
       tags:
-        - Пользователи
+        - Users
   /api/auth/token/logout/:
     post:
-      operationId: Удаление токена
-      description: Удаляет токен текущего пользователя
+      operationId: Delete the token
+      description: Deletes the current user's token
       parameters: []
       security:
         - Token: []
@@ -739,97 +739,97 @@ paths:
         '401':
           $ref: '#/components/responses/AuthenticationError'
       tags:
-        - Пользователи
+        - Users
 components:
   schemas:
     User:
-      description:  'Пользователь (В рецепте - автор рецепта)'
+      description:  'User (in a recipe: the author)'
       type: object
       properties:
         email:
           type: string
           format: email
           maxLength: 254
-          description: "Адрес электронной почты"
+          description: "Email address"
         id:
           type: integer
           readOnly: true
         username:
           type: string
-          description: "Уникальный юзернейм"
-          pattern: ^[\w.@+-]+\z
+          description: "Unique username"
+          pattern: ^[\w.@+-]+$
           maxLength: 150
         first_name:
           type: string
           maxLength: 150
-          description: "Имя"
-          example: "Вася"
+          description: "First name"
+          example: "John"
         last_name:
           type: string
           maxLength: 150
-          description: "Фамилия"
-          example: "Иванов"
+          description: "Last name"
+          example: "Smith"
         is_subscribed:
           type: boolean
           readOnly: true
-          description: "Подписан ли текущий пользователь на этого"
+          description: "Whether the current user is subscribed to this user"
           example: false
         avatar:
           type: string
           format: uri
-          description: 'Ссылка на аватар'
+          description: 'Avatar URL'
           example: 'http://foodgram.example.org/media/users/image.png'
       required:
         - username
     UserWithRecipes:
-      description: 'Расширенный объект пользователя с рецептами'
+      description: 'User with their recipes'
       type: object
       properties:
         email:
           type: string
           format: email
           maxLength: 254
-          description: "Адрес электронной почты"
+          description: "Email address"
         id:
           type: integer
           readOnly: true
         username:
           type: string
-          description: "Уникальный юзернейм"
-          pattern: ^[\w.@+-]+\z
+          description: "Unique username"
+          pattern: ^[\w.@+-]+$
           maxLength: 150
         first_name:
           type: string
           maxLength: 150
-          description: "Имя"
-          example: "Вася"
+          description: "First name"
+          example: "John"
         last_name:
           type: string
           maxLength: 150
-          description: "Фамилия"
-          example: "Иванов"
+          description: "Last name"
+          example: "Smith"
         is_subscribed:
           type: boolean
           readOnly: true
-          description: "Подписан ли текущий пользователь на этого"
+          description: "Whether the current user is subscribed to this user"
         recipes:
           type: array
           items:
             $ref: '#/components/schemas/RecipeMinified'
         recipes_count:
           type: integer
-          description: 'Общее количество рецептов пользователя'
+          description: 'Total number of recipes by the user'
         avatar:
           type: string
           format: uri
-          description: 'Ссылка на аватар'
+          description: 'Avatar URL'
           example: 'http://foodgram.example.org/media/users/image.png'
     SetAvatar:
-      description: 'Добавление аватара пользователя'
+      description: 'Add a user avatar'
       type: object
       properties:
         avatar:
-          description: 'Картинка, закодированная в Base64'
+          description: 'Image encoded in Base64'
           example: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAgMAAABieywaAAAACVBMVEUAAAD///9fX1/S0ecCAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNoAAAAggCByxOyYQAAAABJRU5ErkJggg=='
           type: string
           format: binary
@@ -841,7 +841,7 @@ components:
         avatar:
           type: string
           format: uri
-          description: 'Ссылка на аватар'
+          description: 'Avatar URL'
           example: 'http://foodgram.example.org/media/users/image.png'
 
     Tag:
@@ -853,14 +853,14 @@ components:
         name:
           type: string
           maxLength: 32
-          description: 'Уникальное название'
-          example: 'Завтрак'
+          description: 'Unique name'
+          example: 'Breakfast'
         slug:
           type: string
           nullable: true
           maxLength: 32
           pattern: ^[-a-zA-Z0-9_]+$
-          description: 'Уникальный слаг'
+          description: 'Unique slug'
           example: 'breakfast'
     RecipeList:
       type: object
@@ -868,9 +868,9 @@ components:
         id:
           type: integer
           readOnly: true
-          description: 'Уникальный id'
+          description: 'Unique id'
         tags:
-          description: 'Список тегов'
+          description: 'List of tags'
           readOnly: true
           type: array
           items:
@@ -880,36 +880,36 @@ components:
           $ref: '#/components/schemas/User'
         ingredients:
           readOnly: true
-          description: 'Список ингредиентов'
+          description: 'List of ingredients'
           type: array
           items:
             $ref: '#/components/schemas/IngredientInRecipe'
         is_favorited:
           readOnly: true
           type: boolean
-          description: 'Находится ли в избранном'
+          description: 'Whether the recipe is in favorites'
         is_in_shopping_cart:
           readOnly: true
           type: boolean
-          description: 'Находится ли в корзине'
+          description: 'Whether the recipe is in the shopping cart'
         name:
           readOnly: true
           type: string
           maxLength: 256
-          description: 'Название'
+          description: 'Name'
         image:
           readOnly: true
-          description: 'Ссылка на картинку на сайте'
+          description: 'Image URL on the site'
           example: 'http://foodgram.example.org/media/recipes/images/image.png'
           type: string
           format: uri
         text:
           readOnly: true
-          description: 'Описание'
+          description: 'Description'
           type: string
         cooking_time:
           readOnly: true
-          description: 'Время приготовления (в минутах)'
+          description: 'Cooking time (minutes)'
           type: integer
           minimum: 1
     RecipeMinified:
@@ -918,18 +918,18 @@ components:
         id:
           type: integer
           readOnly: true
-          description: 'Уникальный id'
+          description: 'Unique id'
         name:
           type: string
           maxLength: 256
-          description: 'Название'
+          description: 'Name'
         image:
-          description: 'Ссылка на картинку на сайте'
+          description: 'Image URL on the site'
           example: 'http://foodgram.example.org/media/recipes/images/image.png'
           type: string
           format: uri
         cooking_time:
-          description: 'Время приготовления (в минутах)'
+          description: 'Cooking time (minutes)'
           type: integer
           minimum: 1
     RecipeGetShortLink:
@@ -937,7 +937,7 @@ components:
       properties:
         short-link:
           type: string
-          description: 'Сокращенная ссылка'
+          description: 'Short link'
           format: uri
           example: 'https://foodgram.example.org/s/3d0'
     Ingredient:
@@ -949,11 +949,11 @@ components:
         name:
           type: string
           maxLength: 128
-          example: 'Капуста'
+          example: 'Cabbage'
         measurement_unit:
           type: string
           maxLength: 64
-          example: 'кг'
+          example: 'kg'
       required:
         - name
         - measurement_unit
@@ -966,16 +966,16 @@ components:
         name:
           type: string
           maxLength: 128
-          description: 'Название'
-          example: 'Картофель отварной'
+          description: 'Name'
+          example: 'Boiled potatoes'
         measurement_unit:
           type: string
           maxLength: 64
-          description: 'Единицы измерения'
-          example: 'г'
+          description: 'Measurement unit'
+          example: 'g'
         amount:
           type: integer
-          description: 'Количество'
+          description: 'Amount'
           minimum: 1
 
       required:
@@ -988,30 +988,30 @@ components:
           type: string
           format: email
           maxLength: 254
-          description: "Адрес электронной почты"
+          description: "Email address"
           example: "vpupkin@yandex.ru"
         id:
           type: integer
           readOnly: true
         username:
           type: string
-          description: "Уникальный юзернейм"
-          pattern: ^[\w.@+-]+\z
+          description: "Unique username"
+          pattern: ^[\w.@+-]+$
           maxLength: 150
           example: "vasya.pupkin"
         first_name:
           type: string
           maxLength: 150
-          description: "Имя"
-          example: "Вася"
+          description: "First name"
+          example: "John"
         last_name:
           type: string
           maxLength: 150
-          description: "Фамилия"
-          example: "Иванов"
+          description: "Last name"
+          example: "Smith"
         password:
           type: string
-          description: "Пароль"
+          description: "Password"
           example: "Qwerty123"
       required:
         - username
@@ -1026,27 +1026,27 @@ components:
           type: string
           format: email
           maxLength: 254
-          description: "Адрес электронной почты"
+          description: "Email address"
           example: "vpupkin@yandex.ru"
         id:
           type: integer
           readOnly: true
         username:
           type: string
-          description: "Уникальный юзернейм"
-          pattern: ^[\w.@+-]+\z
+          description: "Unique username"
+          pattern: ^[\w.@+-]+$
           maxLength: 150
           example: "vasya.pupkin"
         first_name:
           type: string
           maxLength: 150
-          description: "Имя"
-          example: "Вася"
+          description: "First name"
+          example: "John"
         last_name:
           type: string
           maxLength: 150
-          description: "Фамилия"
-          example: "Иванов"
+          description: "Last name"
+          example: "Smith"
       required:
         - username
         - first_name
@@ -1133,7 +1133,7 @@ components:
           type: integer
           readOnly: true
         ingredients:
-          description: Список ингредиентов
+          description: List of ingredients
           type: array
           items:
             example:
@@ -1142,34 +1142,34 @@ components:
             type: object
             properties:
               id:
-                description: 'Уникальный id'
+                description: 'Unique id'
                 type: integer
               amount:
-                description: 'Количество в рецепте'
+                description: 'Amount in the recipe'
                 type: integer
             required:
               - id
               - amount
         tags:
-          description: 'Список id тегов'
+          description: 'List of tag ids'
           type: array
           example: [1, 2]
           items:
             type: integer
         image:
-          description: 'Картинка, закодированная в Base64'
+          description: 'Image encoded in Base64'
           example: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAgMAAABieywaAAAACVBMVEUAAAD///9fX1/S0ecCAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNoAAAAggCByxOyYQAAAABJRU5ErkJggg=='
           type: string
           format: binary
         name:
-          description: 'Название'
+          description: 'Name'
           type: string
           maxLength: 256
         text:
-          description: 'Описание'
+          description: 'Description'
           type: string
         cooking_time:
-          description: 'Время приготовления (в минутах)'
+          description: 'Cooking time (minutes)'
           type: integer
           minimum: 1
       required:
@@ -1186,7 +1186,7 @@ components:
           type: integer
           readOnly: true
         ingredients:
-          description: Список ингредиентов
+          description: List of ingredients
           type: array
           items:
             example:
@@ -1195,34 +1195,34 @@ components:
             type: object
             properties:
               id:
-                description: 'Уникальный id'
+                description: 'Unique id'
                 type: integer
               amount:
-                description: 'Количество в рецепте'
+                description: 'Amount in the recipe'
                 type: integer
             required:
               - id
               - amount
         tags:
-          description: 'Список id тегов'
+          description: 'List of tag ids'
           type: array
           example: [1, 2]
           items:
             type: integer
         image:
-          description: 'Картинка, закодированная в Base64'
+          description: 'Image encoded in Base64'
           example: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAgMAAABieywaAAAACVBMVEUAAAD///9fX1/S0ecCAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNoAAAAggCByxOyYQAAAABJRU5ErkJggg=='
           type: string
           format: binary
         name:
-          description: 'Название'
+          description: 'Name'
           type: string
           maxLength: 256
         text:
-          description: 'Описание'
+          description: 'Description'
           type: string
         cooking_time:
-          description: 'Время приготовления (в минутах)'
+          description: 'Cooking time (minutes)'
           type: integer
           minimum: 1
       required:
@@ -1233,22 +1233,22 @@ components:
         - cooking_time
 
     ValidationError:
-      description: Стандартные ошибки валидации DRF
+      description: Standard DRF validation errors
       type: object
       properties:
         field_name:
-          description: 'Название поля, в котором произошли ошибки. Таких полей может быть несколько'
-          example: [ 'Обязательное поле.' ]
+          description: 'Name of the field with errors. There can be several such fields'
+          example: [ 'This field is required.' ]
           type: array
           items:
             type: string
     NestedValidationError:
-      description: Стандартные ошибки валидации DRF
+      description: Standard DRF validation errors
       type: object
       properties:
         ingredients:
-          description: 'Ошибки в ингредиентах. В приведенном примере в первом и третьем ингредиенте не было ошибок (amount >= 1), а во втором были.'
-          example: [{},{"amount":["Убедитесь, что это значение больше либо равно 1."]}, {}]
+          description: 'Errors in ingredients. In this example the first and the third ingredients are valid (amount >= 1) and the second is not.'
+          example: [{},{"amount":["Ensure this value is greater than or equal to 1."]}, {}]
           type: array
           items:
             type: object
@@ -1259,40 +1259,40 @@ components:
                   type: string
 
     AuthenticationError:
-      description: Пользователь не авторизован
+      description: User is not authenticated
       type: object
       properties:
         detail:
-          description: 'Описание ошибки'
-          example: "Учетные данные не были предоставлены."
+          description: 'Error description'
+          example: "Authentication credentials were not provided."
           type: string
 
     PermissionDenied:
-      description: Недостаточно прав
+      description: Permission denied
       type: object
       properties:
         detail:
-          description: 'Описание ошибки'
-          example: "У вас недостаточно прав для выполнения данного действия."
+          description: 'Error description'
+          example: "You do not have permission to perform this action."
           type: string
     NotFound:
-      description: Объект не найден
+      description: Object not found
       type: object
       properties:
         detail:
-          description: 'Описание ошибки'
-          example: "Страница не найдена."
+          description: 'Error description'
+          example: "Not found."
           type: string
 
   responses:
     ValidationError:
-      description: 'Ошибки валидации в стандартном формате DRF'
+      description: 'Validation errors in the standard DRF format'
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/ValidationError'
     NestedValidationError:
-      description: 'Ошибки валидации в стандартном формате DRF, в том числе с внутренними элементами.'
+      description: 'Validation errors in the standard DRF format, including nested items.'
       content:
         application/json:
           schema:
@@ -1301,35 +1301,35 @@ components:
               - $ref: '#/components/schemas/ValidationError'
 
     AuthenticationError:
-      description: Пользователь не авторизован
+      description: User is not authenticated
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/AuthenticationError'
 
     PermissionDenied:
-      description: Недостаточно прав
+      description: Permission denied
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/PermissionDenied'
 
     NotFound:
-      description: Объект не найден
+      description: Object not found
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/NotFound'
 
     RecipeNotFound:
-      description: 'Рецепт не найден'
+      description: 'Recipe not found'
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/NotFound'
 
     UserNotFound:
-      description: 'Пользователь не найден'
+      description: 'User not found'
       content:
         application/json:
           schema:
@@ -1338,7 +1338,7 @@ components:
 
   securitySchemes:
     Token:
-      description: 'Авторизация по токену. <br>
-      Все запросы от имени пользователя должны выполняться с заголовком "Authorization: Token TOKENVALUE"'
+      description: 'Token authentication. <br>
+      All requests on behalf of a user must include the header "Authorization: Token TOKENVALUE"'
       type: http
       scheme: token
