@@ -8,8 +8,9 @@ REST API for a recipe sharing service: users publish recipes, follow
 authors, save favorites and download a shopping list with ingredients
 summed up across recipes.
 
-I built the backend: API, database, permissions, tests, Docker and CI.
-The React frontend was provided by the
+I built the backend that implements the course's API specification:
+endpoints, database, permissions, tests, Docker and CI.
+The React frontend and the API specification were provided by the
 [Yandex Practicum](https://practicum.yandex.ru/) course.
 
 **Stack:** Python, Django, Django REST Framework, PostgreSQL, Docker,
